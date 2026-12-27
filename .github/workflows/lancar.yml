@@ -1,0 +1,21 @@
+name: lancar
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lancar.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lancar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: arquivos}
+      - run: |
+          cat apk.* > zona-de-exilio.apk
+          sha256sum -c soma.txt
+          gh release view v3.4 || gh release create v3.4 --target main --title "Zona de Exílio 3.4 (teste)" --notes "Versão de teste para Android."
+          gh release upload v3.4 zona-de-exilio.apk --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

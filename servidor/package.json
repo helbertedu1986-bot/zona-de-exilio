@@ -1,0 +1,1 @@
+{"name":"zona-de-exilio-servidor","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node servidor.mjs"},"engines":{"node":">=18"},"dependencies":{"ws":"^8.18.0"}}
