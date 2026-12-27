@@ -15,7 +15,7 @@ jobs:
       - run: |
           cat apk.* > zona-de-exilio.apk
           sha256sum -c soma.txt
-          gh release view v3.4 || gh release create v3.4 --target main --title "Zona de Exílio 3.4 (teste)" --notes "Versão de teste para Android."
-          gh release upload v3.4 zona-de-exilio.apk --clobber
+          gh release view v3.4.1 || gh release create v3.4.1 --target main --title "Zona de Exílio 3.4.1 (teste)" --notes "Versão de teste para Android."
+          gh release upload v3.4.1 zona-de-exilio.apk --clobber
         env:
           GH_TOKEN: ${{ github.token }}

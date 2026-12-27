@@ -4,9 +4,11 @@
 <div class="sala" id="sala" hidden>Você foi chamado para a sala<b id="cod"></b><button id="copiar">COPIAR CONVITE</button></div>
 <a class="b" href="https://github.com/helbertedu1986-bot/zona-de-exilio/releases/latest/download/zona-de-exilio.apk">BAIXAR PARA ANDROID</a>
 <ol><li>Toque em <b>Baixar</b> (cerca de 190 MB, melhor no Wi-Fi).</li><li>Abra o arquivo e permita a instalação.</li><li id="p3">No jogo, entre em <b>Sala com amigos</b> e use o convite que te mandaram.</li></ol>
-<small>Versão 3.4 de teste, para celular Android. Um jogo de Helbert, Karynex Estúdio. História e universo: Jeferson Carvalho.</small></main>
+<small>Versão 3.4.1 de teste, para celular Android. Um jogo de Helbert, Karynex Estúdio. História e universo: Jeferson Carvalho.</small></main>
 <script>
-const $=i=>document.getElementById(i),m=/^#(wss?):?\/?\/?([A-Za-z0-9_.\-]+(?::\d+)?)[#_](\d{5})$/.exec(decodeURIComponent(location.hash));
-if(m){$('sala').hidden=false;$('cod').textContent=m[3];$('p3').innerHTML='Toque em <b>Copiar convite</b>, abra o jogo, entre em <b>Sala com amigos</b> e toque em <b>Colar convite</b>.';
-const t=m[1]+'://'+m[2]+'#'+m[3];$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('copiar').textContent='COPIADO. ABRA O JOGO'}}
+const $=i=>document.getElementById(i),S='wss://zona-de-exilio.onrender.com',h=decodeURIComponent(location.hash);
+fetch('https://zona-de-exilio.onrender.com',{mode:'no-cors'}).catch(()=>{}); // acorda o servidor
+const m=/^#(\d{5})$/.exec(h);
+if(m){$('sala').hidden=false;$('cod').textContent=m[1];$('p3').innerHTML='Toque em <b>Copiar convite</b>, abra o jogo, entre em <b>Sala com amigos</b> e toque em <b>Colar convite</b>.';
+const t=S+'#'+m[1];$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('copiar').textContent='COPIADO. ABRA O JOGO'}}
 </script></body></html>
