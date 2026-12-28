@@ -17,5 +17,8 @@ jobs:
           sha256sum -c soma.txt
           gh release view v3.5 || gh release create v3.5 --target main --title "Zona de Exílio 3.5 (teste)" --notes "Versão de teste para Android."
           gh release upload v3.5 zona-de-exilio.apk --clobber
+          git fetch --depth 1 origin arquivos-pc && git checkout -q FETCH_HEAD
+          cat pc.* > /tmp/pc.zip && unzip -q -j /tmp/pc.zip -d /tmp/pc && cp soma.txt /tmp/pc/ && cd /tmp/pc && sha256sum -c soma.txt
+          gh release upload v3.5 ZonaDeExilio.exe --clobber -R ${{ github.repository }}
         env:
           GH_TOKEN: ${{ github.token }}

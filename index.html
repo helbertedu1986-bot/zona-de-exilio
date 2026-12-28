@@ -3,8 +3,10 @@
 <body><main><h1>Amazônia</h1><h2>Zona de Exílio</h2>
 <div class="sala" id="sala" hidden><span id="quem">Você foi chamado para o servidor</span><b id="cod"></b><small id="gente"></small><button id="copiar">ENTRAR: COPIAR CONVITE</button></div>
 <a class="b" href="https://github.com/helbertedu1986-bot/zona-de-exilio/releases/latest/download/zona-de-exilio.apk">BAIXAR PARA ANDROID</a>
-<ol><li>Toque em <b>Baixar</b> (cerca de 190 MB, melhor no Wi-Fi).</li><li>Abra o arquivo e permita a instalação.</li><li id="p3">No jogo, toque em <b>Criar servidor</b> ou use o convite que te mandaram.</li></ol>
-<small>Versão 3.5 de teste, para celular Android. Um jogo de Helbert, Karynex Estúdio. História e universo: Jeferson Carvalho.</small></main>
+<a class="b" id="pc" style="background:#f4efe6;color:#101715;margin-top:12px" href="https://github.com/helbertedu1986-bot/zona-de-exilio/releases/latest/download/ZonaDeExilio.exe">BAIXAR PARA PC</a>
+<ol id="passos"><li>Toque em <b>Baixar</b> (cerca de 190 MB, melhor no Wi-Fi).</li><li>Abra o arquivo e permita a instalação.</li><li id="p3">No jogo, toque em <b>Criar servidor</b> ou use o convite que te mandaram.</li></ol>
+<ol id="passospc" hidden><li>Clique em <b>Baixar para PC</b> (590 MB, Windows). É um arquivo só: não precisa extrair.</li><li>Sem espaço no disco C? No Chrome, em Configurações, Downloads, escolha outro disco antes.</li><li>Abra <b>ZonaDeExilio.exe</b>. Se o Windows avisar que não conhece o programa, toque em <b>Mais informações</b> e <b>Executar assim mesmo</b>.</li></ol>
+<small>Versão 3.5 de teste, para Android e PC. Um jogo de Helbert, Karynex Estúdio. História e universo: Jeferson Carvalho.</small></main>
 <script>
 const $=i=>document.getElementById(i),R='https://zona-de-exilio.onrender.com',S='wss://zona-de-exilio.onrender.com';
 const m=/^#(\d{5})$/.exec(decodeURIComponent(location.hash));
@@ -12,4 +14,5 @@ if(m){$('sala').hidden=false;$('cod').textContent=m[1];$('p3').innerHTML='Já te
 fetch(R+'/sala/'+m[1]).then(r=>r.json()).then(d=>{if(d.nome){$('cod').textContent=d.nome;$('gente').textContent=(d.modo==='coop'?'Co-op':'Mata-mata')+' · '+d.n+' de '+d.max+' jogando · código '+m[1]}else $('gente').textContent='Esse servidor já fechou. Peça um convite novo.'}).catch(()=>{});
 $('copiar').onclick=async()=>{const t=S+'#'+m[1];try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('copiar').textContent='PRONTO! AGORA ABRA O JOGO'}}
 else fetch(R,{mode:'no-cors'}).catch(()=>{}); // acorda o servidor
+if(!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)){const g=document.querySelector('a.b');g.before($('pc'));$('pc').style.cssText='';g.style.cssText='background:#f4efe6;color:#101715;margin-top:12px';$('passospc').hidden=false;$('passos').hidden=!m} // no PC, o botão do PC vem primeiro
 </script></body></html>
