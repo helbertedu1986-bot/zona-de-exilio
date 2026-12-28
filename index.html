@@ -1,14 +1,15 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Amazônia: Zona de Exílio</title><meta property="og:title" content="Amazônia: Zona de Exílio"><meta property="og:description" content="Baixe e entre na minha sala."><meta property="og:image" content="https://helbertedu1986-bot.github.io/zona-de-exilio/fundo.jpg">
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f4efe6;font:17px/1.5 system-ui,sans-serif;background:linear-gradient(#0b1412b0,#0b1412f2 62%),url(fundo.jpg) center top/cover fixed #0b1412;display:flex;justify-content:center;padding:9vh 20px 40px}main{width:100%;max-width:440px}h1{font-size:44px;line-height:1;margin:0;text-transform:uppercase;font-weight:900;letter-spacing:-.5px}h2{margin:6px 0 26px;font-size:18px;letter-spacing:5px;color:#ff8a2a;text-transform:uppercase}a.b,button{display:block;width:100%;border:0;border-radius:6px;padding:19px;font:800 21px system-ui;text-align:center;text-decoration:none;cursor:pointer}a.b{background:#ff7a18;color:#160b02}button{background:#f4efe6;color:#101715;margin-top:12px}.sala{background:#0f1f1be0;border:1px solid #ff8a2a;border-radius:8px;padding:16px;margin-bottom:18px}.sala b{font-size:34px;color:#ff8a2a;display:block;line-height:1.1}ol{padding-left:22px;margin:24px 0}li{margin:9px 0}small{color:#c9d3cd}[hidden]{display:none}</style></head>
 <body><main><h1>Amazônia</h1><h2>Zona de Exílio</h2>
-<div class="sala" id="sala" hidden>Você foi chamado para a sala<b id="cod"></b><button id="copiar">COPIAR CONVITE</button></div>
+<div class="sala" id="sala" hidden><span id="quem">Você foi chamado para o servidor</span><b id="cod"></b><small id="gente"></small><button id="copiar">ENTRAR: COPIAR CONVITE</button></div>
 <a class="b" href="https://github.com/helbertedu1986-bot/zona-de-exilio/releases/latest/download/zona-de-exilio.apk">BAIXAR PARA ANDROID</a>
-<ol><li>Toque em <b>Baixar</b> (cerca de 190 MB, melhor no Wi-Fi).</li><li>Abra o arquivo e permita a instalação.</li><li id="p3">No jogo, entre em <b>Sala com amigos</b> e use o convite que te mandaram.</li></ol>
-<small>Versão 3.4.1 de teste, para celular Android. Um jogo de Helbert, Karynex Estúdio. História e universo: Jeferson Carvalho.</small></main>
+<ol><li>Toque em <b>Baixar</b> (cerca de 190 MB, melhor no Wi-Fi).</li><li>Abra o arquivo e permita a instalação.</li><li id="p3">No jogo, toque em <b>Criar servidor</b> ou use o convite que te mandaram.</li></ol>
+<small>Versão 3.5 de teste, para celular Android. Um jogo de Helbert, Karynex Estúdio. História e universo: Jeferson Carvalho.</small></main>
 <script>
-const $=i=>document.getElementById(i),S='wss://zona-de-exilio.onrender.com',h=decodeURIComponent(location.hash);
-fetch('https://zona-de-exilio.onrender.com',{mode:'no-cors'}).catch(()=>{}); // acorda o servidor
-const m=/^#(\d{5})$/.exec(h);
-if(m){$('sala').hidden=false;$('cod').textContent=m[1];$('p3').innerHTML='Toque em <b>Copiar convite</b>, abra o jogo, entre em <b>Sala com amigos</b> e toque em <b>Colar convite</b>.';
-const t=S+'#'+m[1];$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('copiar').textContent='COPIADO. ABRA O JOGO'}}
+const $=i=>document.getElementById(i),R='https://zona-de-exilio.onrender.com',S='wss://zona-de-exilio.onrender.com';
+const m=/^#(\d{5})$/.exec(decodeURIComponent(location.hash));
+if(m){$('sala').hidden=false;$('cod').textContent=m[1];$('p3').innerHTML='Já tem o jogo? Toque em <b>Entrar</b> e abra o jogo: ele entra sozinho no servidor.';
+fetch(R+'/sala/'+m[1]).then(r=>r.json()).then(d=>{if(d.nome){$('cod').textContent=d.nome;$('gente').textContent=(d.modo==='coop'?'Co-op':'Mata-mata')+' · '+d.n+' de '+d.max+' jogando · código '+m[1]}else $('gente').textContent='Esse servidor já fechou. Peça um convite novo.'}).catch(()=>{});
+$('copiar').onclick=async()=>{const t=S+'#'+m[1];try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('copiar').textContent='PRONTO! AGORA ABRA O JOGO'}}
+else fetch(R,{mode:'no-cors'}).catch(()=>{}); // acorda o servidor
 </script></body></html>
