@@ -1,1 +1,21 @@
-{"base": 36, "nome": "3.5", "pagina": "https://helbertedu1986-bot.github.io/zona-de-exilio/", "remendos": {}}
+{
+ "base": 36,
+ "nome": "3.5",
+ "pagina": "https://helbertedu1986-bot.github.io/zona-de-exilio/",
+ "remendos": {
+  "36": {
+   "v": 1,
+   "nome": "3.5.1",
+   "android": {
+    "url": "https://helbertedu1986-bot.github.io/zona-de-exilio/remendos/android_r1.pck",
+    "sha": "3d70afc0b922cc3c7911f4d0d42d0933bca8306a07c446502cf8673244b61dbf",
+    "bytes": 3833752
+   },
+   "pc": {
+    "url": "https://helbertedu1986-bot.github.io/zona-de-exilio/remendos/pc_r1.pck",
+    "sha": "462ce459ea3e039aa9b14578c83d00563cadf922f14c25b6800078f2408ce615",
+    "bytes": 12222344
+   }
+  }
+ }
+}
