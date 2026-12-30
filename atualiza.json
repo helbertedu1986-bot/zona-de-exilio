@@ -4,17 +4,17 @@
  "pagina": "https://helbertedu1986-bot.github.io/zona-de-exilio/",
  "remendos": {
   "36": {
-   "v": 3,
-   "nome": "3.7",
+   "v": 6,
+   "nome": "4.0",
    "android": {
-    "url": "https://helbertedu1986-bot.github.io/zona-de-exilio/remendos/android_r3.pck",
-    "sha": "9cb521a726309291a45270a58c610d75e0d8b660db71d572edc5d4cebd0c3751",
-    "bytes": 41686076
+    "url": "https://helbertedu1986-bot.github.io/zona-de-exilio/remendos/android_r6.pck",
+    "sha": "641d27bf7f7a248990156b9e6d7a8869920cee42514891fd36e9b6645ec0613c",
+    "bytes": 43874388
    },
    "pc": {
-    "url": "https://helbertedu1986-bot.github.io/zona-de-exilio/remendos/pc_r3.pck",
-    "sha": "bdead3c78939dfb68c648d9e15a4838e4c1a2ed9a3cb258c4b454d0b9ee363b7",
-    "bytes": 58860880
+    "url": "https://helbertedu1986-bot.github.io/zona-de-exilio/remendos/pc_r6.pck",
+    "sha": "e7a6d7104393e36802cda0fbf4938ec20b824666bb0e22834e9cdd5ee5a1b508",
+    "bytes": 61049144
    }
   }
  }
